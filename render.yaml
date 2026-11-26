@@ -1,0 +1,26 @@
+# Render blueprint for the MommaLife Vitals prediction API.
+#
+# Deploy: push this folder to GitHub -> Render -> New -> Blueprint ->
+# select the repo.  Render picks this file up automatically, or you can
+# create a plain "Web Service" with the same build/start commands.
+#
+# After the service is live, note the URL (e.g.
+# https://mommalife-vitals.onrender.com) and pass it to the Flutter apps:
+#   flutter build web --dart-define=RISK_API_BASE_URL=<that-url>
+services:
+  - type: web
+    name: mommalife-vitals
+    runtime: python
+    # Free/starter instance is fine - inference is a handful of float ops.
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Lock CORS down to your deployed web app once you know its origin:
+      # - key: ALLOWED_ORIGINS
+      #   value: https://<your-firebase-web-host>
+      - key: ALLOWED_ORIGINS
+        value: "*"

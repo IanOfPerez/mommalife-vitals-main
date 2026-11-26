@@ -1,0 +1,97 @@
+{
+  "name": "mommalife_maternal_risk_lr",
+  "version": "1.0.0",
+  "algorithm": "logistic_regression",
+  "description": "P(Y=1) = 1/(1+e^-z), z = b0 + b1*age + b2*systolic + b3*diastolic + b4*blood_sugar + b5*temperature + b6*heart_rate. Table 11 bands (0.40/0.70) plus rule-based safety overrides.",
+  "trained_on": "MommaLife study Table 10 sample dataset (Maternal Health Risk); population statistics derived from mommalife_dummy_data.sql (health_log x patient_user x pregnancy_record).",
+  "features": [
+    "age",
+    "bp_systolic",
+    "bp_diastolic",
+    "blood_sugar_mgdl",
+    "body_temp_f",
+    "heart_rate"
+  ],
+  "intercept": -236.12,
+  "coefficients": {
+    "age": -0.091,
+    "bp_systolic": 0.0609,
+    "bp_diastolic": 0.0372,
+    "blood_sugar_mgdl": 0.03041,
+    "body_temp_f": 2.3681,
+    "heart_rate": -0.1133
+  },
+  "imputation": {
+    "age": 31,
+    "heart_rate": 78
+  },
+  "thresholds": {
+    "moderate": 0.4,
+    "high": 0.7
+  },
+  "rule_overrides": {
+    "critical": {
+      "bp_systolic": ">= 140",
+      "bp_diastolic": ">= 90",
+      "body_temp_f": ">= 100.4",
+      "blood_sugar_mgdl": ">= 180"
+    },
+    "elevated_floor": {
+      "bp_systolic": ">= 130",
+      "bp_diastolic": ">= 85",
+      "blood_sugar_mgdl": ">= 126",
+      "body_temp_f": ">= 99.5"
+    }
+  },
+  "units": {
+    "blood_sugar": "mg/dL (mmol/L x 18.01820)",
+    "temperature": "Fahrenheit",
+    "blood_pressure": "mmHg"
+  },
+  "population": {
+    "source": "mommalife_dummy_data.sql",
+    "health_log_rows": 20185,
+    "patients": 2000,
+    "pregnancies": 2000,
+    "mean_age": 31.04,
+    "median_age": 31.17,
+    "mean_bp_systolic": 117.41,
+    "mean_bp_diastolic": 72.54,
+    "mean_temperature_f": 98.23,
+    "mean_aog_weeks": 10.24,
+    "mean_weight_kg": 65.01
+  },
+  "dataset_report": {
+    "scored_rows": 20185,
+    "risk_distribution": {
+      "low": 15259,
+      "medium": 4796,
+      "high": 130
+    },
+    "risk_distribution_pct": {
+      "low": 75.6,
+      "medium": 23.76,
+      "high": 0.64
+    },
+    "by_trimester": {
+      "1": {
+        "low": 10559,
+        "medium": 3338,
+        "high": 95
+      },
+      "2": {
+        "low": 3903,
+        "medium": 1209,
+        "high": 28
+      },
+      "3": {
+        "low": 797,
+        "medium": 249,
+        "high": 7
+      }
+    },
+    "rows_with_critical_reading": 0,
+    "rows_with_elevated_reading": 3998
+  },
+  "built_at": "2026-10-17T22:22:25+00:00"
+}

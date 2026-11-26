@@ -1,0 +1,6 @@
+# Training-only dependencies. The FastAPI service itself needs only
+# fastapi and uvicorn (see ../requirements.txt).
+pandas>=2.0
+scikit-learn>=1.5
+matplotlib>=3.8
+joblib>=1.3

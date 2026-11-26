@@ -1,0 +1,169 @@
+{
+  "name": "mommalife_maternal_risk_mlr",
+  "version": "2.0.0",
+  "algorithm": "multinomial_logistic_regression",
+  "description": "P(Y=k|x) = softmax(z_k), where z_k = b_k + sum_j c_kj * (x_j - mean_j) / scale_j over the six standardized indicators. The predicted class is the highest probability; a rule-based layer then escalates critical readings.",
+  "trained_on": "Maternal Health Risk dataset, UCI Machine Learning Repository (id 863; also distributed through Kaggle).",
+  "features": [
+    "age",
+    "bp_systolic",
+    "bp_diastolic",
+    "blood_sugar_mmol",
+    "body_temp_f",
+    "heart_rate"
+  ],
+  "classes": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "class_labels": {
+    "low": "Low",
+    "medium": "Moderate",
+    "high": "High"
+  },
+  "scaler": {
+    "mean": [
+      29.216666666666665,
+      110.675,
+      75.46388888888889,
+      8.385666666666665,
+      98.67777777777778,
+      74.3861111111111
+    ],
+    "scale": [
+      13.689929388666206,
+      17.91623836697375,
+      13.899993061104938,
+      2.90533725332457,
+      1.386584755415484,
+      7.487643627922301
+    ]
+  },
+  "coefficients": {
+    "low": [
+      0.07254841980369996,
+      -0.5771901425170644,
+      0.09290987440502577,
+      -1.023710082092049,
+      -0.4918536343471836,
+      -0.22558492087172685
+    ],
+    "medium": [
+      0.014398425012791267,
+      0.2834787720647538,
+      -0.35960561295329035,
+      0.0688413319775981,
+      0.054290597638972087,
+      -0.06342021689501633
+    ],
+    "high": [
+      -0.08694684481649086,
+      0.29371137045231094,
+      0.2666957385482647,
+      0.9548687501144522,
+      0.43756303670821106,
+      0.2890051377667428
+    ]
+  },
+  "intercepts": {
+    "low": 0.4054292659723039,
+    "medium": 0.04431945815589487,
+    "high": -0.449748724128197
+  },
+  "imputation": {
+    "age": 29,
+    "heart_rate": 74,
+    "blood_sugar_mgdl": 151.1
+  },
+  "metrics": {
+    "accuracy": 0.6703,
+    "macro_precision": 0.6287,
+    "macro_recall": 0.564,
+    "macro_f1": 0.5675,
+    "cv_accuracy_mean": 0.6611,
+    "cv_accuracy_std": 0.0068,
+    "per_class": {
+      "Low": {
+        "precision": 0.6769,
+        "recall": 0.9362,
+        "f1": 0.7857,
+        "support": 47
+      },
+      "Moderate": {
+        "precision": 0.4444,
+        "recall": 0.1905,
+        "f1": 0.2667,
+        "support": 21
+      },
+      "High": {
+        "precision": 0.7647,
+        "recall": 0.5652,
+        "f1": 0.65,
+        "support": 23
+      }
+    },
+    "confusion_matrix": [
+      [
+        44,
+        1,
+        2
+      ],
+      [
+        15,
+        4,
+        2
+      ],
+      [
+        6,
+        4,
+        13
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Low",
+      "Moderate",
+      "High"
+    ]
+  },
+  "training": {
+    "source": "maternal_health_risk.csv",
+    "raw_records": 1014,
+    "duplicates_removed": 562,
+    "after_duplicates": 452,
+    "implausible_heart_rate_removed": 1,
+    "clean_records": 451,
+    "train_records": 360,
+    "test_records": 91,
+    "test_size": 0.2,
+    "random_state": 42,
+    "class_counts": {
+      "low": 233,
+      "medium": 106,
+      "high": 112
+    }
+  },
+  "rule_overrides": {
+    "critical": {
+      "bp_systolic": ">= 140",
+      "bp_diastolic": ">= 90",
+      "body_temp_f": ">= 100.4",
+      "blood_sugar_mgdl": ">= 180"
+    },
+    "elevated_floor": {
+      "bp_systolic": ">= 130",
+      "bp_diastolic": ">= 85",
+      "blood_sugar_mgdl": ">= 126",
+      "body_temp_f": ">= 99.5"
+    }
+  },
+  "units": {
+    "blood_sugar_model": "mmol/L",
+    "blood_sugar_rules": "mg/dL",
+    "blood_sugar_conversion": "1 mmol/L = 18.0182 mg/dL",
+    "temperature": "Fahrenheit",
+    "blood_pressure": "mmHg",
+    "heart_rate": "bpm",
+    "age": "years"
+  }
+}

@@ -1,0 +1,4 @@
+# MommaLife Vitals - FastAPI prediction service
+# (kept dependency-light: the model itself is pure standard library)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
